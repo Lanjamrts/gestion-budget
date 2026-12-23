@@ -1,0 +1,67 @@
+/* Visual layer over the shell: bold type, cards, a dark rail and hero. */
+body { background-image: none; letter-spacing: -0.005em; }
+
+.brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--cta); flex: none; }
+.brand-mark svg { width: 20px; height: 20px; stroke: var(--cta-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+h1, h2, .page-title, .panel-title, .panel__title, .section-title,
+.shell--quiet .brand-wordmark, .key-figure__value, .hero-numeral, .review__value,
+.in-words__text, .in-words__text strong, .goal-ring__percent {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.page-title { font-size: clamp(28px, 4vw, 40px); }
+.panel-title { font-size: 18px; letter-spacing: -0.02em; }
+.micro-label, .shell--quiet .rail__group-label { font-family: var(--font-ui); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+
+.button--primary, .fab { background: var(--cta); border-color: var(--cta); color: var(--cta-ink); font-weight: 650; }
+.button--primary:hover:not(:disabled), .fab:hover { background: #b5e31f; border-color: #b5e31f; color: var(--cta-ink); }
+.button--ink { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Dark rail in both themes */
+.shell--quiet .rail { background: var(--night); border-right: 0; color: #f2f5f1;
+  --ink: #f2f5f1; --ink-2: #c3ccc5; --ink-3: #929d95; --line: rgba(255,255,255,.1); --line-strong: rgba(255,255,255,.2);
+  --surface: #171d19; --surface-2: #1c231f; --muted: #929d95; --accent: #c6f432; --accent-ink: #0b0f0d; --accent-contrast: #0b0f0d; }
+.shell--quiet .rail__brand { color: #fff; }
+.shell--quiet .rail__item.is-active { background: var(--cta); color: var(--cta-ink); font-weight: 650; }
+.shell--quiet .rail__item.is-active svg { color: var(--cta-ink); }
+.shell--quiet .rail__item.is-active::before { display: none; }
+.shell--quiet .rail .theme-control__label { display: none; }
+.shell--quiet .rail__controls { justify-content: space-between; flex-wrap: nowrap; }
+
+/* Overview cards */
+.overview-quiet { gap: 20px; }
+.overview-quiet__hero { padding: 28px 32px; border: 0; border-radius: 24px; background: var(--night); color: #f2f5f1; align-items: center;
+  --ink: #f2f5f1; --ink-2: #c3ccc5; --ink-3: #929d95; --muted: #929d95; --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.24);
+  --accent: #c6f432; --brass: #c6f432; --income: #7fbf9b; --positive: #7fbf9b; --surface: #171d19; --surface-2: #1c231f; }
+.overview-quiet__hero .safe-block .hero-numeral { color: var(--cta); font-size: clamp(56px, 7vw, 92px); }
+.overview-quiet__hero .hero-numeral__decimals, .overview-quiet__hero .hero-numeral__currency { color: #dcf7a0; }
+.overview-quiet__hero .safe-block__popover { color: #c3ccc5; }
+.key-figures { gap: 12px; }
+.key-figure, .key-figure:first-child { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.quiet-section, .quiet-section--aside, .in-words { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.overview-quiet__bento, .overview-quiet__bottom { gap: 20px; }
+.in-words__text { font-weight: 600; font-size: 20px; line-height: 1.4; }
+.in-words__text strong { border-bottom-color: var(--cta); }
+.panel { border-radius: var(--radius-card); }
+.hero-numeral, .key-figure__value { font-variant-numeric: tabular-nums; }
+
+.start { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.start__title { font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
+.start__lead { color: var(--ink-2); }
+.start__alt { display: flex; gap: 24px; flex-wrap: wrap; }
+
+.month-river__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.overview-quiet__hero .month-river__expense { stroke: var(--cta); stroke-width: 3; }
+.overview-quiet__hero .month-river__area { fill: var(--cta); opacity: 0.12; }
+.overview-quiet__hero .month-river__key--expense { background: var(--cta); }
+
+.fab { background: var(--cta); color: var(--cta-ink); }
+@media (max-width: 760px) { .shell--quiet .topbar__actions .button--primary { display: none; } }
+
+@media (max-width: 1080px) {
+  .key-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-quiet__hero { padding: 22px 20px; }
+}

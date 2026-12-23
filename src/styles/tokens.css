@@ -1,0 +1,145 @@
+/* Marge design tokens: crisp surfaces, near-black ink, one electric lime. */
+:root {
+  color-scheme: light;
+
+  --font-display: "Geist Variable", "Geist", "Segoe UI", sans-serif;
+  --font-ui: "Geist Variable", "Geist", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Surfaces and ink */
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #e9ede7;
+  --surface-2: #eceff0;
+  --surface-3: #e2e6e1;
+  --ink: #0b0f0d;
+  --ink-2: #3c4540;
+  --ink-3: #5b645f;
+  --muted: #565f5a;
+  --line: rgba(11, 15, 13, 0.09);
+  --line-strong: rgba(11, 15, 13, 0.18);
+  --border: #dfe4de;
+  --border-strong: #747d77;
+
+  /* Brand and semantic colours */
+  --accent: #0b6b45;
+  --accent-hover: #085435;
+  --accent-ink: #ffffff;
+  --accent-contrast: #ffffff;
+  --accent-soft: #dff3e8;
+  --brass: #0b8a57;
+  --brass-text: #0b6b45;
+  --positive: #2f6b4f;
+  --positive-soft: #e2ebe4;
+  --over: #a4452e;
+  --over-soft: #f3e2dc;
+  --warn: #8a6212;
+  --warn-soft: #f1e8d2;
+
+  /* Backwards-compatible semantic aliases */
+  --bg-page: var(--bg);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+  --income: var(--positive);
+  --income-soft: var(--positive-soft);
+  --expense: var(--ink-2);
+  --expense-soft: #ece8de;
+  --warning: #7a560f;
+  --warning-soft: var(--warn-soft);
+  --reached: #3f5f7a;
+  --reached-soft: #e3e9ee;
+  --danger: var(--over);
+  --toast-bg: var(--ink);
+  --toast-text: var(--bg);
+  --toast-action: #9ad1b8;
+
+  --cta: #c6f432;
+  --cta-ink: #0b0f0d;
+  --night: #0b0f0d;
+
+  /* Radius vocabulary by role */
+  --radius-chip: 4px;
+  --radius-input: 10px;
+  --radius-card: 18px;
+  --radius-sheet: 22px;
+  --radius-pill: 999px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius: 10px;
+
+  /* Depth: hairline + inset top highlight, one soft shadow for overlays */
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-sm: none;
+  --shadow-md: 0 24px 48px rgba(21, 20, 15, 0.08);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 600ms;
+  --duration: 200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090c0a;
+  --surface: #121613;
+  --raised: #191e1a;
+  --sunken: #060807;
+  --surface-2: #1b211d;
+  --surface-3: #242b26;
+  --ink: #f2f5f1;
+  --ink-2: #bcc5be;
+  --ink-3: #8f9a92;
+  --muted: #8f9a92;
+  --line: rgba(242, 245, 241, 0.09);
+  --line-strong: rgba(242, 245, 241, 0.18);
+  --border: #262d28;
+  --border-strong: #6d776f;
+
+  --accent: #c6f432;
+  --accent-hover: #d6fa66;
+  --accent-ink: #0b0f0d;
+  --accent-contrast: #0b0f0d;
+  --accent-soft: #232d12;
+  --brass: #c6f432;
+  --brass-text: #c6f432;
+  --positive: #7fbf9b;
+  --positive-soft: #1a2b22;
+  --over: #e0846a;
+  --over-soft: #33211a;
+  --warn: #d9a94a;
+  --warn-soft: #2e2615;
+
+  --income: var(--positive);
+  --income-soft: var(--positive-soft);
+  --expense: var(--ink-2);
+  --expense-soft: #24211a;
+  --warning: #d9a94a;
+  --warning-soft: var(--warn-soft);
+  --reached: #9bb8cd;
+  --reached-soft: #1f2c36;
+  --danger: var(--over);
+  --toast-bg: var(--ink);
+  --toast-text: var(--bg);
+  --toast-action: #1f4b3e;
+  --inset-highlight: inset 0 1px 0 rgba(241, 238, 229, 0.04);
+  --shadow-sm: none;
+  --shadow-md: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
