@@ -103,5 +103,4 @@
 .bot__panel input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: inherit; }
 @media (max-width: 900px) { .bot { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .bot__panel { animation: none; } }
-.bot__panel .bot__ai { display: flex; gap: 8px; align-items: center; font-size: .78rem; color: var(--muted); }
-.bot__panel .bot__ai input { flex: none; }
+.bot__privacy { margin: 0; font-size: .75rem; line-height: 1.4; color: var(--muted); }

@@ -13,12 +13,7 @@ export default function ChatBot() {
   const [text, setText] = useState("")
   const [log, setLog] = useState([])
   const end = useRef(null)
-  const [ai, setAi] = useState(() => localStorage.getItem("marge-ai") === "on")
   const [busy, setBusy] = useState(false)
-  const toggleAi = () => {
-    localStorage.setItem("marge-ai", ai ? "off" : "on")
-    setAi(!ai)
-  }
   const field = useRef(null)
   useEffect(() => { if (open) field.current?.focus() }, [open])
   useEffect(() => {
@@ -34,7 +29,7 @@ export default function ChatBot() {
     const history = [...log.map((m) => ({ ...m, draft: null })), { me: true, text: q }]
     setText("")
     // Entries are always parsed locally and confirmed by the person.
-    if (!ai || reply.draft) return setLog([...history, reply])
+    if (reply.draft) return setLog([...history, reply])
     setLog(history)
     setBusy(true)
     let result
@@ -69,10 +64,7 @@ export default function ChatBot() {
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
         <section className="bot__panel" role="dialog" aria-label={title} onKeyDown={(e) => { e.stopPropagation(); if (e.key === "Escape") setOpen(false) }}>
           <h2>{title}</h2>
-          <label className="bot__ai">
-            <input type="checkbox" checked={ai} onChange={toggleAi} />
-            {fr ? "IA Gemini : envoie vos messages et totaux à Google" : "Gemini AI: sends your messages and totals to Google"}
-          </label>
+          <p className="bot__privacy">{fr ? "Vos messages et totaux sont envoyés à Google (Gemini)." : "Your messages and totals are sent to Google (Gemini)."}</p>
           <div className="bot__log" aria-live="polite">
             {!log.length && hints.map((h) => <button key={h} type="button" className="bot__hint" onClick={() => send(h)}>{h}</button>)}
             {log.map((m, i) => (

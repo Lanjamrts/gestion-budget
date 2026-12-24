@@ -38,5 +38,5 @@ export function answer(input, { data, categories, today }) {
     const label = cat ? ` (${cat.name})` : ""
     return { text: fr ? `Dépenses du mois${label} : ${sum}.` : `Spent this month${label}: ${sum}.` }
   }
-  return { text: fr ? "Je peux répondre à : « combien me reste-t-il ? », « combien ai-je dépensé ? », « mes revenus », ou enregistrer « transport 5000 hier »." : "Try: “how much is left?”, “how much did I spend?”, “my income”, or record “transport 5 yesterday”." }
+  return { text: fr ? "Comment puis-je vous aider avec votre budget aujourd’hui ?" : "How can I help you with your budget today?" }
 }
