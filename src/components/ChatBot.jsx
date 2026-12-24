@@ -64,7 +64,6 @@ export default function ChatBot() {
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
         <section className="bot__panel" role="dialog" aria-label={title} onKeyDown={(e) => { e.stopPropagation(); if (e.key === "Escape") setOpen(false) }}>
           <h2>{title}</h2>
-          <p className="bot__privacy">{fr ? "Vos messages et totaux sont envoyés à Google (Gemini)." : "Your messages and totals are sent to Google (Gemini)."}</p>
           <div className="bot__log" aria-live="polite">
             {!log.length && hints.map((h) => <button key={h} type="button" className="bot__hint" onClick={() => send(h)}>{h}</button>)}
             {log.map((m, i) => (

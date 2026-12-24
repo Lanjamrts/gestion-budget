@@ -26,6 +26,7 @@ describe("assistant panel", () => {
     render(<BudgetProvider><ChatBot /></BudgetProvider>)
     fireEvent.click(screen.getByRole("button", { name: /assistant/i }))
     expect(screen.queryByRole("checkbox")).toBeNull()
+    expect(screen.queryByText(/envoyés à Google|sent to Google/i)).toBeNull()
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Explique mes dépenses" } })
     fireEvent.submit(screen.getByRole("textbox").closest("form"))
     await waitFor(() => expect(askAI).toHaveBeenCalled())
